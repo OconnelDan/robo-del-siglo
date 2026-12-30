@@ -22,12 +22,13 @@ dialog{background:#111d2d;border:1px solid #46566a;color:white;padding:25px;bord
 <div id="bar" class="row"></div><div id="teams"></div><section id="broadcast" hidden><div class="row"><div id="screen"></div><div style="flex:1 1 240px"><strong>Canal de YouTube</strong><p>Usa los controles del vídeo. Si no carga o aparece el error 153, ábrelo en YouTube.</p><div class="row"><a id="fallback" target="_blank" rel="noopener" onclick="stopVideo()">Abrir en YouTube ↗</a><button onclick="stopVideo()">Detener y cerrar</button></div></div></div></section><div id="result"></div><footer></footer></main>
 <dialog id="dlg"><div class="row"><strong id="topic"></strong><button class="right ghost" onclick="dlg.close()">Cerrar ×</button></div><div id="inside"></div></dialog><div id="note" role="status"></div><audio id="music" loop></audio>
 <script>
-const $=id=>document.getElementById(id),dlg=$('dlg'),music=$('music'),key='robo777.Dani.1',colors=['#64dfd3','#ff8276','#b6a0ff','#ffd070','#73bcff','#eb99c5'],names=['Banda turquesa','Banda roja','Banda violeta','Banda oro','Banda azul','Banda rosa'];
+const $=id=>document.getElementById(id),dlg=$('dlg'),music=$('music'),key='robo777.Dani.1',colors=['#629fff','#ff8276','#b6a0ff','#ffd070','#64dfd3','#eb99c5'],names=['Banda azul','Banda roja','Banda violeta','Banda oro','Banda turquesa','Banda rosa'];
 for(let i=0;i<24;i++){let x=i*29,y=50+(i*73%115);$('city').innerHTML+='<path fill="#0c1723" stroke="#284055" d="M'+x+' 220V'+y+'h8v-9h13v9h6V220Z"/><rect fill="url(#win)" opacity=".55" x="'+(x+3)+'" y="'+(y+5)+'" width="22" height="'+(215-y)+'"/>'}
 for(let i=0;i<24;i++)$('wheel').innerHTML+='<g transform="rotate('+15*i+')"><circle cy="-99" r="3" fill="#b79968" stroke="none"/>'+(i%4?'':'<rect x="-5" y="-81" width="10" height="55" rx="4" stroke="#bf995e" fill="#9f8052"/>')+'</g>'
 const fresh=(name,i)=>({name:name||names[i],ms:0,start:0,status:'ready',hints:0,cost:0,step:0,used:{}}),init=()=>({list:names.slice(0,2).map(fresh),duration:60,fee:2,live:false,log:[],fx:true});
 let s=init(),tv=false,ctx,timer,lock,canSave=true;
 try{s=JSON.parse(localStorage.getItem(key))||s}catch{}
+if(!s.live){if(s.list[0]?.name==='Banda turquesa')s.list[0].name=names[0];if(s.list[4]?.name==='Banda azul')s.list[4].name=names[4]}
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{canSave=false}}
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;'),fmt=v=>{let a=Math.max(0,Math.ceil(v/1000));return String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0')},left=(t,n=Date.now())=>t.ms-(t.start?n-t.start:0),run=t=>t.status==='run',done=t=>['win','out'].includes(t.status),all=()=>s.list.every(done),btn=(title,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+title+'</button>';
 function notify(msg){$('note').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>$('note').textContent='',2900)}
